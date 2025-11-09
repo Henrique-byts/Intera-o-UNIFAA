@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interação FAA — Analista de Sistemas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-frame">
+    <header>
+      <div class="left">
+        <button id="navDashboard" class="logo-btn" title="Dashboard">
+          <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+            <g><circle cx="20" cy="28" r="10" fill="#008937"/></g>
+            <g><circle cx="44" cy="28" r="10" fill="#00A14B" opacity="0.6"/></g>
+          </svg>
+          <span class="brand">Interação FAA</span>
+        </button>
+      </div>
+
+      <div class="right">
+        <button id="navMoodboard" class="icon-btn" title="Moodboard">🎨</button>
+        <button id="darkToggle" class="icon-btn" aria-pressed="false" title="Alternar tema">🌙</button>
+        <div id="avatarBtn" class="avatar" title="Perfil"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- LOGIN -->
+      <section id="login" class="screen active" aria-hidden="false">
+        <div class="card center-card">
+          <h2>Bem-vindo ao portal UNIFAA</h2>
+          <p class="muted">Curso: <strong>Analista de Sistemas</strong></p>
+          <input id="inputName" type="text" placeholder="Seu nome (ex: João)" />
+          <div class="row">
+            <button id="btnLogin" class="primary">Entrar</button>
+            <button id="btnDemo" class="btn-ghost">Entrar como convidado</button>
+          </div>
+          <p class="muted small">As postagens são salvas localmente no seu navegador.</p>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="screen" aria-hidden="true">
+        <div class="page-header">
+          <h2>Dashboard</h2>
+          <p class="muted">Bem-vindo(a), <span id="userNameDisplay">Aluno</span></p>
+        </div>
+
+        <div class="card">
+          <h3>Disciplinas</h3>
+          <div class="discipline-list">
+            <div class="discipline-card" data-disc="Analista de Sistemas">
+              <strong>Analista de Sistemas</strong>
+              <div class="muted">Professor: Profa. Silva</div>
+              <div class="disc-actions">
+                <button class="btn-ghost openDisc">Abrir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISCIPLINA -->
+      <section id="disciplina" class="screen" aria-hidden="true">
+        <div class="page-header">
+          <h2 id="disc-title">Analista de Sistemas</h2>
+          <p class="muted">Interaja com sua turma: Mural, Fórum e Chat.</p>
+        </div>
+
+        <div class="buttons-row">
+          <button id="openMural" class="btn-ghost">Mural</button>
+          <button id="openForum" class="btn-ghost">Fórum</button>
+          <button id="openChatFromDisc" class="btn-ghost">Chat</button>
+        </div>
+
+        <div class="card small">
+          <p class="muted">Visão rápida do mural e tópicos recentes.</p>
+          <div id="muralPreview" class="mini-list"></div>
+          <div id="forumPreview" class="mini-list"></div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <button id="backToDashFromDisc" class="btn-back">← Voltar</button>
+        </div>
+      </section>
+
+      <!-- MURAL -->
+      <section id="mural" class="screen" aria-hidden="true">
+        <div class="page-header">
+          <h2>Mural — Analista de Sistemas</h2>
+          <p class="muted">Escreva avisos, dúvidas rápidas ou recursos.</p>
+        </div>
+
+        <div class="card">
+          <form id="muralForm" class="stack">
+            <input id="muralText" placeholder="Escreva um recado público para a turma..." />
+            <div class="row">
+              <button type="submit" class="primary">Postar no Mural</button>
+              <button type="button" id="clearMural" class="btn-ghost">Limpar mural</button>
+            </div>
+          </form>
+
+          <div id="muralList" class="posts"></div>
+        </div>
+
+        <div class="row">
+          <button id="backFromMural" class="btn-back">← Voltar</button>
+        </div>
+      </section>
+
+      <!-- FÓRUM -->
+      <section id="forum" class="screen" aria-hidden="true">
+        <div class="page-header">
+          <h2>Fórum — Analista de Sistemas</h2>
+          <p class="muted">Crie tópicos, comente e responda threads.</p>
+        </div>
+
+        <div class="card">
+          <form id="topicForm" class="stack">
+            <input id="topicTitle" placeholder="Título do tópico" />
+            <textarea id="topicBody" rows="3" placeholder="Escreva a descrição do tópico..."></textarea>
+            <div class="row">
+              <button type="submit" class="primary">Criar tópico</button>
+              <button type="button" id="clearTopics" class="btn-ghost">Limpar tópicos</button>
+            </div>
+          </form>
+
+          <div id="topicsList" class="posts"></div>
+        </div>
+
+        <div class="row">
+          <button id="backFromForum" class="btn-back">← Voltar</button>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section id="chat" class="screen" aria-hidden="true">
+        <div class="page-header">
+          <h2>Chat da Turma — Analista de Sistemas</h2>
+          <p class="muted">Converse com os colegas (mensagens persistem localmente).</p>
+        </div>
+
+        <div class="card">
+          <div id="chatMessages" class="chat-area"></div>
+
+          <div class="chat-compose">
+            <input id="chatMsgInput" placeholder="Escreva sua mensagem..." />
+            <button id="chatSend" class="primary">Enviar</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="backFromChat" class="btn-back">← Voltar</button>
+        </div>
+      </section>
+
+      <!-- PERFIL -->
+      <section id="profile" class="screen" aria-hidden="true">
+        <div class="page-header">
+          <h2>Perfil</h2>
+          <p class="muted">Edite seus dados locais.</p>
+        </div>
+
+        <div class="card profile-card">
+          <div class="profile-left">
+            <div class="photo" id="profilePhoto">HD</div>
+          </div>
+          <div class="profile-right">
+            <label>Nome</label>
+            <input id="profileName" />
+            <label>Curso</label>
+            <input id="profileCourse" value="Analista de Sistemas" />
+            <div class="row" style="margin-top:10px">
+              <button id="saveProfile" class="primary">Salvar perfil</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="backFromProfile" class="btn-back">← Voltar</button>
+        </div>
+      </section>
+
+      <!-- MOODBOARD -->
+      <section id="moodboard" class="screen" aria-hidden="true">
+        <div class="page-header">
+          <h2>Moodboard — Identidade FAA</h2>
+          <p class="muted">Paleta, tipografia e elementos visuais.</p>
+        </div>
+
+        <div class="card moodboard-card">
+          <div class="mood-row">
+            <div class="swatch" style="background:#008937">#008937</div>
+            <div class="swatch" style="background:#00A14B">#00A14B</div>
+            <div class="swatch" style="background:#E6F7EC;color:#000">#E6F7EC</div>
+          </div>
+
+          <div class="mood-info">
+            <p><strong>Tipografia:</strong> Poppins (400 / 600 / 700)</p>
+            <p><strong>Uso:</strong> Botões primários em <span class="pill">#008937</span>, fundos claros e elementos de destaque verdes.</p>
+            <p><strong>Iconografia:</strong> Balões de diálogo para interação (logotipo), ícones limpos e sem serifa.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="backFromMoodboard" class="btn-back">← Voltar</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <small class="muted">Protótipo — Interação FAA · Local (localStorage)</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
